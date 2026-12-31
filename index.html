@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Expert Dental Clinic</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Expert Clinic">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0b0c; color: #e9e2cf; }
+  body { font: 400 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #0b0b0c; }
+  #splash {
+    position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 24px; padding: 24px; box-sizing: border-box; background: #0b0b0c; text-align: center; z-index: 2;
+    transition: opacity .35s ease;
+  }
+  #splash img { width: min(56vw, 260px); height: auto; }
+  #splash.gone { opacity: 0; pointer-events: none; }
+  .open {
+    display: inline-block; font-weight: 600; color: #0b0b0c; background: #D9B45A; text-decoration: none;
+    border-radius: 999px; padding: 12px 28px;
+  }
+  .open:focus-visible { outline: 2px solid #f3dc9b; outline-offset: 3px; }
+  .hint { max-width: 300px; margin: 0; color: #a99f86; font-size: 13px; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { #splash { transition: none; } }
+</style>
+</head>
+<body>
+<div id="splash">
+  <img src="icon-512.png" alt="The Expert Dental Clinic">
+  <a id="open" class="open" href="#" hidden>Open the app</a>
+  <p id="hint" class="hint" hidden>On iPhone: Share, then Add to Home Screen, to get the clinic logo on your phone.</p>
+</div>
+<script>
+  (function () {
+    var APP = 'https://script.google.com/macros/s/AKfycbxXjeHb6g0ABmkKQTmQgmb-H8875qk7iG-WB27YvF8DOO2RAirWPhmxhfIp0eWIqrht-w/exec';
+    /* FRAME true: the app opens inside this page (needs the app to allow it). false: this page sends you to the app. */
+    var FRAME = false;
+    var splash = document.getElementById('splash'), open = document.getElementById('open');
+    var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    open.href = APP;
+    if (FRAME) {
+      var f = document.createElement('iframe');
+      f.id = 'app'; f.title = 'The Expert Dental Clinic'; f.src = APP; f.allow = 'clipboard-write';
+      f.addEventListener('load', function () { splash.classList.add('gone'); });
+      document.body.appendChild(f);
+      setTimeout(function () { open.hidden = false; }, 15000);
+    } else if (standalone) {
+      location.replace(APP);
+    } else {
+      open.hidden = false;
+      document.getElementById('hint').hidden = !/iPhone|iPad|iPod/.test(navigator.userAgent);
+    }
+  })();
+</script>
+</body>
+</html>
