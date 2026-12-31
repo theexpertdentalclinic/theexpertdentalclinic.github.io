@@ -44,7 +44,7 @@
   (function () {
     var APP = 'https://script.google.com/macros/s/AKfycbxXjeHb6g0ABmkKQTmQgmb-H8875qk7iG-WB27YvF8DOO2RAirWPhmxhfIp0eWIqrht-w/exec';
     /* FRAME true: the app opens inside this page (needs the app to allow it). false: this page sends you to the app. */
-    var FRAME = false;
+    var FRAME = true;
     var splash = document.getElementById('splash'), open = document.getElementById('open');
     var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
     open.href = APP;
